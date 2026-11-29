@@ -13,13 +13,13 @@
 }:
 swiftPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "gametrack-server";
-  version = "0.1.1";
+  version = "0.1.2";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "gametrack-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Comk56PNHiR49akiN262kILlLz1W/EZZhGdhJid5LHk=";
+    hash = "sha256-JD7kqjUzKdUH1xoQGvYq5BaakWw3uUYZ74vbSNN5yXY=";
   };
 
   nativeBuildInputs = [
@@ -34,7 +34,7 @@ swiftPackages.stdenv.mkDerivation (finalAttrs: {
 
   swiftpmDeps = swiftPackages.fetchSwiftPMDeps {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-gwcihDUxqP9FLA7gjVBATOCI8xX02kOKLwqKGnhrsF8=";
+    hash = "sha256-uNR/y6m68WrtalN7U+n4U20vmixhRhAPNnUdBjNHIY8=";
   };
 
   installPhase = ''
