@@ -9,13 +9,13 @@
 }:
 swiftPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "apple-contacts-server";
-  version = "0.1.0";
+  version = "0.1.1";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "apple-contacts-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JUmj6UdRh19wORM/Y4sr1RBZQE7/GjUpyHmfEn11cEA=";
+    hash = "sha256-ub1javxXmfRe0GrNeq2BX1mrnXJ9TfpqquZ3s5SdBug=";
   };
 
   nativeBuildInputs = [
@@ -25,7 +25,7 @@ swiftPackages.stdenv.mkDerivation (finalAttrs: {
 
   swiftpmDeps = swiftPackages.fetchSwiftPMDeps {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-gwcihDUxqP9FLA7gjVBATOCI8xX02kOKLwqKGnhrsF8=";
+    hash = "sha256-uNR/y6m68WrtalN7U+n4U20vmixhRhAPNnUdBjNHIY8=";
   };
 
   installPhase = ''
