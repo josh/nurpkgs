@@ -9,13 +9,13 @@
 }:
 swiftPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "apple-reminders-server";
-  version = "0.1.0";
+  version = "0.1.1";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "apple-reminders-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RY6xmqhfWLh9nAlfVx4TH0VmJJ0mEtHnTN2QAnqTxO8=";
+    hash = "sha256-OoXJhLJ07eFvWIDoU+y2zAujY7KWnRFztRwB4BJCjNg=";
   };
 
   nativeBuildInputs = [
@@ -25,7 +25,7 @@ swiftPackages.stdenv.mkDerivation (finalAttrs: {
 
   swiftpmDeps = swiftPackages.fetchSwiftPMDeps {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-Z4JWyDk6VwRW/sCVOc15SRdNQSymBfB1TbPlDKqMaVE=";
+    hash = "sha256-uNR/y6m68WrtalN7U+n4U20vmixhRhAPNnUdBjNHIY8=";
   };
 
   installPhase = ''
