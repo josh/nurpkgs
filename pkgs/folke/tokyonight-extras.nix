@@ -7,13 +7,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tokyonight-extras";
-  version = "4.14.1-unstable-2026-03-24";
+  version = "4.14.1-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "folke";
     repo = "tokyonight.nvim";
-    rev = "cdc07ac78467a233fd62c493de29a17e0cf2b2b6";
-    hash = "sha256-a9iRWue7DB7s/wNdxqqB51Jya5P9X6sDftqhdmKggU0=";
+    rev = "d8e9ca64c0b8e574051f14bf1486ecd12b81de89";
+    hash = "sha256-St4visVKXjDxXBapCa8c+TomBbQps4EtkO3mDTyBUK0=";
   };
 
   installPhase = ''
