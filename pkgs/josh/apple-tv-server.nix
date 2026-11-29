@@ -9,13 +9,13 @@
 }:
 swiftPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "apple-tv-server";
-  version = "0.1.0";
+  version = "0.1.1";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "apple-tv-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CdD2R+UDDtUbT9ya7GR8JvyFZNcRQHjwQeZGK01JoIs=";
+    hash = "sha256-ANBOAzXa7/qTFf/pdyZH/VrvvmVlMDCwK/NtIJPDTJc=";
   };
 
   nativeBuildInputs = [
@@ -25,7 +25,7 @@ swiftPackages.stdenv.mkDerivation (finalAttrs: {
 
   swiftpmDeps = swiftPackages.fetchSwiftPMDeps {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-gwcihDUxqP9FLA7gjVBATOCI8xX02kOKLwqKGnhrsF8=";
+    hash = "sha256-uNR/y6m68WrtalN7U+n4U20vmixhRhAPNnUdBjNHIY8=";
   };
 
   installPhase = ''
