@@ -2,20 +2,17 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
-  nur,
-
   makeWrapper,
   python3,
-
   nix-update-script,
   runCommand,
 }:
 let
   pythonEnv = python3.withPackages (ps: [
     ps.backoff
+    ps.polars
     ps.requests
     ps.tqdm
-    nur.repos.josh.polars
   ]);
 in
 stdenvNoCC.mkDerivation (finalAttrs: {

@@ -2,7 +2,6 @@
   lib,
   python3Packages,
   fetchFromGitHub,
-  nur,
   nix-update-script,
   runCommand,
 }:
@@ -25,7 +24,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   dependencies = with python3Packages; [
     click
-    nur.repos.josh.polars
+    polars
     tqdm
   ];
 
