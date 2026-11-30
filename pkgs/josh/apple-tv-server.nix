@@ -51,6 +51,5 @@ swiftPackages.stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     mainProgram = "apple-tv-server";
     platforms = lib.platforms.darwin;
-    broken = lib.strings.versionOlder swift.version "6.2";
   };
 })

@@ -58,6 +58,5 @@ swiftPackages.stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     mainProgram = "parcel-server";
     platforms = lib.platforms.darwin;
-    broken = lib.strings.versionOlder swift.version "6.2";
   };
 })
