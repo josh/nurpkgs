@@ -31,7 +31,7 @@ pkgs.writeShellApplication {
 
   runtimeInputs = [
     pkgs.git
-    flake.packages.${system}.gitea-cli
+    pkgs.gitea-cli
   ];
 
   text = ''
