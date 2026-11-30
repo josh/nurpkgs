@@ -3,10 +3,7 @@
   stdenv,
   buildGoModule,
   fetchFromGitHub,
-
   go,
-
-  nix-update-script,
   testers,
 }:
 buildGoModule (finalAttrs: {
@@ -40,11 +37,6 @@ buildGoModule (finalAttrs: {
   passthru = {
     tests.version = testers.testVersion {
       package = finalAttrs.finalPackage;
-    };
-  }
-  // lib.optionalAttrs (lib.versionAtLeast go.version "1.27.4") {
-    updateScript = nix-update-script {
-      extraArgs = [ "--version-regex=execonnect/v(.*)" ];
     };
   };
 
