@@ -1,15 +1,15 @@
 {
   lib,
   stdenv,
-  buildGo127Module,
+  buildGoModule,
   fetchFromGitHub,
 
-  go_1_27,
+  go,
 
   nix-update-script,
   testers,
 }:
-buildGo127Module (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "execonnect";
   version = "0.12.930775705";
 
@@ -42,7 +42,7 @@ buildGo127Module (finalAttrs: {
       package = finalAttrs.finalPackage;
     };
   }
-  // lib.optionalAttrs (lib.versionAtLeast go_1_27.version "1.27.4") {
+  // lib.optionalAttrs (lib.versionAtLeast go.version "1.27.4") {
     updateScript = nix-update-script {
       extraArgs = [ "--version-regex=execonnect/v(.*)" ];
     };
@@ -53,6 +53,6 @@ buildGo127Module (finalAttrs: {
     homepage = "https://exe.dev/docs/integrations-external-connections";
     license = lib.licenses.asl20;
     mainProgram = "execonnect";
-    broken = lib.versionOlder go_1_27.version "1.27.3";
+    broken = lib.versionOlder go.version "1.27.3";
   };
 })
