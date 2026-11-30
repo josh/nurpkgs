@@ -3,7 +3,6 @@
   stdenv,
   buildGoModule,
   fetchFromGitHub,
-  go,
   testers,
 }:
 buildGoModule (finalAttrs: {
@@ -44,6 +43,5 @@ buildGoModule (finalAttrs: {
     homepage = "https://exe.dev/docs/integrations-external-connections";
     license = lib.licenses.asl20;
     mainProgram = "execonnect";
-    broken = lib.versionOlder go.version "1.27.4";
   };
 })
