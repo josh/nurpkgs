@@ -1,11 +1,11 @@
 {
   lib,
-  buildGo127Module,
+  buildGoModule,
   fetchFromGitea,
   nix-update-script,
   testers,
 }:
-buildGo127Module (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "gitea-runner";
   version = "6.1.0";
 
