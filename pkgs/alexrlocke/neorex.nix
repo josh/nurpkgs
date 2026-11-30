@@ -2,8 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  # nixos-26.05 predates Zig 0.17
-  zig_0_17 ? null,
+  zig_0_17,
   nix-update-script,
   runCommand,
 }:
@@ -40,6 +39,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     platforms = lib.platforms.darwin;
     mainProgram = "neorex";
-    broken = zig_0_17 == null;
   };
 })
