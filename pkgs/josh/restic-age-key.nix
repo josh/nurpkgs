@@ -15,13 +15,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "restic-age-key";
-  version = "1.3.0";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "restic-age-key";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-h3GJOTJrY5QegkfGXQo9BY8P8CCqeW5QdocDYbY8+/8=";
+    hash = "sha256-jzHIzezzGhgBKF5HF3vKPQ/5OmAfS1F2ndr+Wl8pNgs=";
   };
 
   vendorHash = "sha256-I5lp6E4+ji8vjie+k/8m4kgEKnEf3OKyIhrVE40S8pA=";
