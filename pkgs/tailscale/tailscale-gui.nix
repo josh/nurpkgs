@@ -6,11 +6,11 @@
 }:
 tailscale-gui.overrideAttrs (
   finalAttrs: previousAttrs: {
-    version = "1.104.7";
+    version = "1.106.3";
 
     src = fetchurl {
       url = "https://pkgs.tailscale.com/stable/Tailscale-${finalAttrs.version}-macos.pkg";
-      hash = "sha256-Dsq2DgmNMfnL0zSGdHQpPcCJeBVGZdp1w/P+H4IV1uc=";
+      hash = "sha256-aydT6UadqGdOUVlKXi0gXMMXADfVe1AajfvyUPDGVBg=";
     };
 
     installPhase = ''
