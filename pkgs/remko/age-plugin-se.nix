@@ -12,21 +12,21 @@ stdenvNoCC.mkDerivation (
     sources = {
       "aarch64-darwin" = fetchzip {
         url = "https://github.com/remko/age-plugin-se/releases/download/v${version}/age-plugin-se-v${version}-macos.zip";
-        hash = "sha256-9dJ7tPaFQy2xNeaRt8JnIxVu/+cMYNluKqRAWyJ7RQk=";
+        hash = "sha256-GqV9oRy+2TtgyN8Q8MsDTRe+4SBOP2gOCq8rs+kpHiY=";
       };
       "aarch64-linux" = fetchzip {
         url = "https://github.com/remko/age-plugin-se/releases/download/v${version}/age-plugin-se-v${version}-aarch64-linux.tgz";
-        hash = "sha256-66mnfTXk3MuReoLltFBLM6V4FC9FDj+FNpH5NfvZqFo=";
+        hash = "sha256-ADbBLfUuQ4oJlVaEm2xKvv/c/aClgmCXFRbag2eTkI4=";
       };
       "x86_64-linux" = fetchzip {
         url = "https://github.com/remko/age-plugin-se/releases/download/v${version}/age-plugin-se-v${version}-x86_64-linux.tgz";
-        hash = "sha256-LvF094XcnndqVk7jVDkcCUV/ElW52JjmrKCFKAUwwQ8=";
+        hash = "sha256-TrELBy2XgAy/V4oO55orcL3B73ivPmjmjK7mzPqHHMk=";
       };
     };
   in
   {
     pname = "age-plugin-se";
-    version = "0.2.1";
+    version = "0.3.0";
 
     src = sources.${stdenvNoCC.hostPlatform.system};
 
