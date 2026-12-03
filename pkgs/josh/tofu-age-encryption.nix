@@ -13,16 +13,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "tofu-age-encryption";
-  version = "1.1.4";
+  version = "1.2.0";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "tofu-age-encryption";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hVogXFXq+hYlaLwK6MF+nm1q6Q1nwXprk8ODsOr/szE=";
+    hash = "sha256-YRouaO+lUYVFdJ6/W+GDACfb6ARGIdo8Px4KeZEteaM=";
   };
 
-  vendorHash = "sha256-xyOevBC3tEi3i/l3rVMG1yUTi0VbUngor6+LbbGZ8p0=";
+  vendorHash = "sha256-cSe894KvGQ9b9eVlpFQMDXbdb+iX6AAYVaDDasZ9PSk=";
 
   env.CGO_ENABLED = 0;
   ldflags = [
