@@ -9,9 +9,9 @@ let
   pkg = terraform-providers.mkProvider {
     owner = "josh";
     repo = "terraform-provider-sops";
-    rev = "v0.2.2";
-    hash = "sha256-LX5zAm9znVp7aSyE9+0xOy9I7HvGdCxm+D3DgGOP3UQ=";
-    vendorHash = "sha256-I0MuIc/9fOWvPx7tL+oueTBwLGLvxufo3j/Lt7Mobrw=";
+    rev = "v0.3.0";
+    hash = "sha256-xuNkLQ9WPx2z+tLVDEpLZNPRFUAZBYH6KM2gp00YKMY=";
+    vendorHash = "sha256-6UipVWda9Siu6ZOiKtHQXtPcqO6tEejKbF4H8501ovk=";
     provider-source-address = "registry.terraform.io/josh/sops";
     homepage = "https://github.com/josh/terraform-provider-sops";
     spdx = "MIT";
