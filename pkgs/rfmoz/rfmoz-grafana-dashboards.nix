@@ -8,13 +8,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "rfmoz-grafana-dashboards";
-  version = "0-unstable-2026-11-05";
+  version = "0-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "rfmoz";
     repo = "grafana-dashboards";
-    rev = "b07d8a90d8fadd112e9ac841b777ee863cda850b";
-    hash = "sha256-MVy/Ul0xvC15rPTsQ69OYFRnMURTlG2+kOq3vVeXDz4=";
+    rev = "379822b9c49a10a3d42c3eec5ed8e6b24271c7bc";
+    hash = "sha256-FV7NiNXiPBMBGh/ptqxgOP6v1ADxArb2T6R2GaMOnZg=";
   };
 
   installPhase = ''
