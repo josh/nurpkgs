@@ -7,17 +7,17 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "gitea-runner";
-  version = "6.1.0";
+  version = "6.2.0";
 
   src = fetchFromGitea {
     domain = "gitea.com";
     owner = "gitea";
     repo = "runner";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-YylObTsz8+AGavmv4OY8Q6xYiuuvYxxYV/IOg35aJEc=";
+    hash = "sha256-O6Fv2el7PFmxbJFpnstNMW1OrsF3lHH1vbTH+iKFzQ4=";
   };
 
-  vendorHash = "sha256-AAuc045FprbFkkSl35TbJY5uudRSfaboUzII4YQDtCo=";
+  vendorHash = "sha256-9UKHgTb11+UhJ2KzQWRIXaeEuJJGv5SY+fBcIcUMSkc=";
 
   env.CGO_ENABLED = 0;
   subPackages = [ "." ];
