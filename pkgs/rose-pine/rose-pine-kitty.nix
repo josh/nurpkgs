@@ -7,13 +7,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "rose-pine-kitty";
-  version = "0-unstable-2025-11-05";
+  version = "0-unstable-2026-12-06";
 
   src = fetchFromGitHub {
     owner = "rose-pine";
     repo = "kitty";
-    rev = "efd4f01cb9887feaa7114ff21a887464295d0205";
-    hash = "sha256-GyRyflUVp1BHg6S0emZ6ViALx8L130npnfyZQmdxhfA=";
+    rev = "d254b3c5a119ab4cc9ded9cb9f72260c8fa88016";
+    hash = "sha256-HD3083+oRLuOu1xkHlaUpuF1pS69tYx98wXHdPyEH9I=";
   };
 
   installPhase = ''
