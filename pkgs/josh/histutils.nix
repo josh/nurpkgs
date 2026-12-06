@@ -7,16 +7,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "histutils";
-  version = "1.0.5";
+  version = "1.0.6";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "histutils";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UkNzusqpaKo8y9puCVQRg1OxSTBits/QORg2/e89VF0=";
+    hash = "sha256-ajtjjgRkVnl5q7iVFZvVbMw+57P0gP9wa+T+/K7sjik=";
   };
 
-  cargoHash = "sha256-1PI8Njx95hEg3+3fQ1/uxEAVGu0pIE9SdaH+0hfuApU=";
+  cargoHash = "sha256-nr2Uqr32QLY2WKEDB53SD9NOZksMw5zHOcmtM6VF+F8=";
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=stable" ]; };
 
