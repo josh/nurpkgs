@@ -1,48 +1,39 @@
 {
   lib,
-  python3Packages,
+  buildGoModule,
   fetchFromGitHub,
   nix-update-script,
-  runCommand,
+  testers,
 }:
-python3Packages.buildPythonApplication (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "trakt-plex-sync";
-  version = "0.3.4";
-
-  pyproject = true;
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "trakt-plex-sync";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bki4TMERWUQ/CedFaWDNSasxWhKdLRYnzgN6JzNIPLM=";
+    hash = "sha256-VcbYSmldShW6sbbaHevjeVJ0e0W90e/rFfO2nQXaro4=";
   };
 
-  build-system = with python3Packages; [
-    hatchling
+  vendorHash = null;
+
+  env.CGO_ENABLED = 0;
+  ldflags = [
+    "-s"
+    "-w"
   ];
 
-  dependencies = with python3Packages; [
-    plexapi
-  ];
+  doCheck = false;
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=stable" ]; };
 
-  # Upstream has no CLI framework, so --version and --help tests are not possible
   passthru.tests = {
-    import =
-      runCommand "test-trakt-plex-sync-import"
-        {
-          nativeBuildInputs = [
-            (python3Packages.python.withPackages (_: [
-              (python3Packages.toPythonModule finalAttrs.finalPackage)
-            ]))
-          ];
-        }
-        ''
-          TRAKT_CLIENT_ID=x TRAKT_ACCESS_TOKEN=x python -c "import trakt_plex_sync"
-          touch $out
-        '';
+    version = testers.testVersion {
+      package = finalAttrs.finalPackage;
+      command = "trakt-plex-sync -version";
+      inherit (finalAttrs) version;
+    };
   };
 
   meta = {
@@ -50,6 +41,5 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/josh/trakt-plex-sync";
     license = lib.licenses.mit;
     mainProgram = "trakt-plex-sync";
-    platforms = lib.platforms.all;
   };
 })
