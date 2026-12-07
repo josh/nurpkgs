@@ -7,9 +7,9 @@ let
   pkg = terraform-providers.mkProvider {
     owner = "mikluko";
     repo = "terraform-provider-nsc";
-    rev = "v0.14.0";
-    hash = "sha256-qDmnWtW/fzFwO8JP3ViDhBG5yVq51WHVgjTPUZAiepQ=";
-    vendorHash = "sha256-iaR/DysFwbsOGWGsOrc+yzT9QsaDpa+mBNU+GvgVNjA=";
+    rev = "v0.15.0";
+    hash = "sha256-mcOkAAu0F3NLDeqfjTGsoPxqytTtovPcwMkVSOYYZVw=";
+    vendorHash = "sha256-vPnpwBGUTAx94hx+x7b7rX8EB2CBWi/jp+0oeHK6IPE=";
     provider-source-address = "registry.terraform.io/mikluko/nsc";
     homepage = "https://github.com/mikluko/terraform-provider-nsc";
     spdx = "MIT";
