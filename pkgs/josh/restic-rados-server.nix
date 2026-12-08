@@ -8,13 +8,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "restic-rados-server";
-  version = "1.1.1";
+  version = "1.1.2";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "restic-rados-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LrUB0cTDYsPnZaxRHQdn7zKiq4KhONOAjJk52D/mbhY=";
+    hash = "sha256-uz3OG295V8ICCnb9zqzx4h8aFvpHydj+M/j4RAlAd8I=";
   };
 
   vendorHash = "sha256-oGOzjKeLOAwlferQMRCkIlLiTofQmiXVqzbXZF4sdkw=";
