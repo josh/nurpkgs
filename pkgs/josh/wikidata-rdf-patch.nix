@@ -6,7 +6,7 @@
 }:
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "wikidata-rdf-patch";
-  version = "1.1.1";
+  version = "1.1.2";
 
   pyproject = true;
 
@@ -14,7 +14,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
     owner = "josh";
     repo = "wikidata-rdf-patch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ObGVRv8qd11mbR52CnqYKCpTV9WOvTuK0znHRc8YrWQ=";
+    hash = "sha256-y4kMKKR+gF3cIZIRlB9VP371tZfoffV5FCRx/5bAymw=";
   };
 
   build-system = with python3Packages; [
