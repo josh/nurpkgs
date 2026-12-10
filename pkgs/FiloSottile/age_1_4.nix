@@ -1,7 +1,6 @@
 {
   fetchFromGitHub,
   age,
-  nix-update-script,
 }:
 age.overrideAttrs (
   finalAttrs: previousAttrs: {
@@ -16,13 +15,6 @@ age.overrideAttrs (
 
     vendorHash = "sha256-cNh9U7OjoxewskX/+Ezln+U7p44g2h+Zx1dVKAaK6Ww=";
 
-    passthru = previousAttrs.passthru // {
-      updateScript = nix-update-script {
-        extraArgs = [
-          "--override-filename"
-          "pkgs/FiloSottile/age.nix"
-        ];
-      };
-    };
+    passthru = builtins.removeAttrs previousAttrs.passthru [ "updateScript" ];
   }
 )
