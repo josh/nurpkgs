@@ -17,13 +17,13 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "wikidatabots";
-  version = "0-unstable-2026-12-03";
+  version = "0-unstable-2026-12-10";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "wikidatabots";
-    rev = "df91405aa3ae32d8e3afba7b4b83e11a9ecd4a6e";
-    hash = "sha256-RyGYmD4t/QHlwA4rQyzaXH+TqHPN6MnnjZRKd349G34=";
+    rev = "bc1b08cf6648400047017167bca0b991a4c6d8b4";
+    hash = "sha256-LUsg2XujL4sNvzrqKHE1xCG8/8NoQQTcs1v3qZLePUI=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
