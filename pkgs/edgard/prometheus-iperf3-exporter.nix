@@ -12,16 +12,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "prometheus-iperf3-exporter";
-  version = "1.3.1";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "edgard";
     repo = "iperf3_exporter";
     tag = finalAttrs.version;
-    hash = "sha256-GZgSNBK0ka+m+GxPQUZIKG+6F3HkrGKo43fgh8CoFVs=";
+    hash = "sha256-Nagvxd0leNPh8jm8ACXvmncTmI3VJ3ON2VTWuHmyLM0=";
   };
 
-  vendorHash = "sha256-tA0lx6xOVLw5uZzxYXkAE6IpaW4WjaB25w/AsH4piw8=";
+  vendorHash = "sha256-EGNZIY3ITcRu5OBYj26/oBD6mclJitaGR88Bbk+fMgU=";
 
   nativeBuildInputs = [ makeWrapper ];
 
