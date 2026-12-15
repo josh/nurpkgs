@@ -7,8 +7,8 @@ let
   pkg = terraform-providers.mkProvider {
     owner = "ubiquiti-community";
     repo = "terraform-provider-unifi";
-    rev = "v0.70.1";
-    hash = "sha256-jt55isdPLLx0ssajzFFoSwu3KT77G262zntY/lWbWCQ=";
+    rev = "v0.70.2";
+    hash = "sha256-AqNecuZz+FmTmVdbSsmX/bjGYgawDktSzrXUojE9dBI=";
     vendorHash = "sha256-jwZGvPNQoSccxOEyhX1Sewq/L3PcOAvcUkccjdWJJB4=";
     provider-source-address = "registry.terraform.io/ubiquiti-community/unifi";
     homepage = "https://github.com/ubiquiti-community/terraform-provider-unifi";
