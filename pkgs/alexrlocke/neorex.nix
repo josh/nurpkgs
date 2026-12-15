@@ -8,13 +8,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "neorex";
-  version = "0.3.2-unstable-2026-12-13";
+  version = "0.3.2-unstable-2026-12-15";
 
   src = fetchFromGitHub {
     owner = "alexrlocke";
     repo = "neorex";
-    rev = "8942afc071501ca7774d8d10fe08292e864717a0";
-    hash = "sha256-SrK1uQNRFs18xO1xQXpMa0EtBgIhh/MHjVbkNW1bVks=";
+    rev = "52958c48a828e0fb5620254671d58686388797e5";
+    hash = "sha256-TqNHF6kg/yaRsiw9HdAmHXueTOz9iQ6fqmKMfbccySo=";
   };
 
   nativeBuildInputs = [
