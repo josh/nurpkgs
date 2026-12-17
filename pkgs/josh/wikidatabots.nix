@@ -1,63 +1,42 @@
 {
   lib,
-  stdenvNoCC,
+  buildGoModule,
   fetchFromGitHub,
-  makeWrapper,
-  python3,
   nix-update-script,
   runCommand,
 }:
-let
-  pythonEnv = python3.withPackages (ps: [
-    ps.backoff
-    ps.polars
-    ps.requests
-    ps.tqdm
-  ]);
-in
-stdenvNoCC.mkDerivation (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "wikidatabots";
-  version = "0-unstable-2026-12-14";
+  version = "0-unstable-2026-12-17";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "wikidatabots";
-    rev = "10f52d38520b1bd86bf7a55e262e374c9afd9ab3";
-    hash = "sha256-iYb88xHwBLWQ5ucqRN8lQlINN7xughlxr0I8QyaT7vU=";
+    rev = "e895cbcbc5eaa006cb5083cc323ca0aef083e3f9";
+    hash = "sha256-gNyGNsu8FTtz1RMMgj9XhWqxDWUk+uU4oeajKMGUnNA=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  vendorHash = "sha256-h2tqpjELSRsBDzpAryQ1VnH4FgWLxY+s1ZWkqngXo6o=";
 
-  dontBuild = true;
+  subPackages = [
+    "cmd/wikidatabots-opencritic"
+    "cmd/wikidatabots-tmdb"
+  ];
 
-  installPhase = ''
-    runHook preInstall
+  env.CGO_ENABLED = 0;
+  ldflags = [
+    "-s"
+    "-w"
+  ];
 
-    mkdir -p $out/share/wikidatabots
-    for f in *.py; do
-      case "$f" in
-        test_*) ;;
-        *) install -m644 "$f" $out/share/wikidatabots/ ;;
-      esac
-    done
-
-    for script in wd_tmdb wd_opencritic; do
-      makeWrapper ${lib.getExe pythonEnv} $out/bin/''${script//_/-} \
-        --add-flags $out/share/wikidatabots/$script.py
-    done
-
-    runHook postInstall
-  '';
+  doCheck = false;
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   passthru.tests = {
-    imports = runCommand "test-wikidatabots-imports" { } ''
-      ${lib.getExe pythonEnv} -c '
-      import sys
-      sys.path.insert(0, "${finalAttrs.finalPackage}/share/wikidatabots")
-      import polars_requests, sparql, wd_opencritic, wd_tmdb, wikidata
-      '
+    help = runCommand "test-wikidatabots-help" { } ''
+      ${finalAttrs.finalPackage}/bin/wikidatabots-opencritic -h
+      ${finalAttrs.finalPackage}/bin/wikidatabots-tmdb -h
       touch $out
     '';
   };
@@ -66,6 +45,5 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     description = "Wikidata bots running under Josh404Bot";
     homepage = "https://github.com/josh/wikidatabots";
     license = lib.licenses.mit;
-    platforms = lib.platforms.all;
   };
 })
