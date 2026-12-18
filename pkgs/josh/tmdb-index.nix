@@ -1,47 +1,41 @@
 {
   lib,
-  python3Packages,
+  buildGoModule,
   fetchFromGitHub,
   nix-update-script,
-  runCommand,
+  testers,
 }:
-python3Packages.buildPythonApplication (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "tmdb-index";
-  version = "1.2.1";
-
-  pyproject = true;
+  version = "1.2.1-unstable-2026-12-18";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "tmdb-index";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-EqrWw80DefJIQl0mtl7cLu8oNS7SR09HZC5y/rZDZXM=";
+    rev = "b91cdb786f2a42c7f64722718ef682418bc2f680";
+    hash = "sha256-BKi0y6Pfgm7W5LU0eYBpCqYEVQckTxye9evIQTq7ERY=";
   };
 
-  build-system = with python3Packages; [
-    hatchling
+  vendorHash = "sha256-nVnSKgg6hfFHEixVjhbK8r+UtXlOe181KZWWfkHXWYo=";
+
+  env.CGO_ENABLED = 0;
+  ldflags = [
+    "-s"
+    "-w"
   ];
 
-  dependencies = with python3Packages; [
-    click
-    polars
-    tqdm
-  ];
+  # Tests call the TMDB API.
+  doCheck = false;
 
-  # TODO: Drop once nixpkgs ships polars 2
-  pythonRelaxDeps = [ "polars" ];
-
-  pythonImportsCheck = [ "tmdb_index" ];
-
-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=stable" ]; };
+  # TODO: Use --version=stable once v2.0.0 is tagged
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   passthru.tests = {
-    # TODO: Add --version test
-
-    help = runCommand "test-tmdb-index-help" { nativeBuildInputs = [ finalAttrs.finalPackage ]; } ''
-      tmdb-index --help
-      touch $out
-    '';
+    version = testers.testVersion {
+      package = finalAttrs.finalPackage;
+      command = "tmdb-index -version";
+      version = "1.2.1";
+    };
   };
 
   meta = {
