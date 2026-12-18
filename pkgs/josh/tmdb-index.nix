@@ -7,13 +7,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "tmdb-index";
-  version = "1.2.1-unstable-2026-12-18";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "tmdb-index";
-    rev = "b91cdb786f2a42c7f64722718ef682418bc2f680";
-    hash = "sha256-BKi0y6Pfgm7W5LU0eYBpCqYEVQckTxye9evIQTq7ERY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-nFdfNfTYHaysV0X+XAuaIlKMW4GdA5CFbKoppcUher8=";
   };
 
   vendorHash = "sha256-nVnSKgg6hfFHEixVjhbK8r+UtXlOe181KZWWfkHXWYo=";
@@ -27,14 +27,13 @@ buildGoModule (finalAttrs: {
   # Tests call the TMDB API.
   doCheck = false;
 
-  # TODO: Use --version=stable once v2.0.0 is tagged
-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=stable" ]; };
 
   passthru.tests = {
     version = testers.testVersion {
       package = finalAttrs.finalPackage;
       command = "tmdb-index -version";
-      version = "1.2.1";
+      inherit (finalAttrs) version;
     };
   };
 
