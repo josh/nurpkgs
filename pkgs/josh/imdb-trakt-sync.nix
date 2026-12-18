@@ -1,44 +1,39 @@
 {
   lib,
-  python3Packages,
+  buildGoModule,
   fetchFromGitHub,
   nix-update-script,
-  runCommand,
+  testers,
 }:
-python3Packages.buildPythonApplication (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "imdb-trakt-sync";
-  version = "0.3.1";
-
-  pyproject = true;
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "imdb-trakt-sync";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PX29BR4QwD3pW1Kof6/M03em6XATMtuLzSabmi/US1E=";
+    hash = "sha256-TZrm1v7W7Ecju8dIfS8tWK6iusfm8Mo0phExp6uwzwQ=";
   };
 
-  build-system = with python3Packages; [
-    hatchling
+  vendorHash = null;
+
+  env.CGO_ENABLED = 0;
+  ldflags = [
+    "-s"
+    "-w"
   ];
 
-  dependencies = with python3Packages; [
-    click
-  ];
-
-  pythonImportsCheck = [ "imdb_trakt_sync" ];
+  doCheck = false;
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=stable" ]; };
 
   passthru.tests = {
-    # TODO: Add --version test
-
-    help =
-      runCommand "test-imdb-trakt-sync-help" { nativeBuildInputs = [ finalAttrs.finalPackage ]; }
-        ''
-          imdb-trakt-sync --help
-          touch $out
-        '';
+    version = testers.testVersion {
+      package = finalAttrs.finalPackage;
+      command = "imdb-trakt-sync -version";
+      inherit (finalAttrs) version;
+    };
   };
 
   meta = {
@@ -46,6 +41,5 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/josh/imdb-trakt-sync";
     license = lib.licenses.mit;
     mainProgram = "imdb-trakt-sync";
-    platforms = lib.platforms.all;
   };
 })
