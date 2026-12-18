@@ -12,11 +12,11 @@ buildGoModule (finalAttrs: {
   src = fetchFromGitHub {
     owner = "josh";
     repo = "wikidatabots";
-    rev = "e895cbcbc5eaa006cb5083cc323ca0aef083e3f9";
-    hash = "sha256-gNyGNsu8FTtz1RMMgj9XhWqxDWUk+uU4oeajKMGUnNA=";
+    rev = "4dce691140f185a6ccc0d1949a0143fedd4a3e7f";
+    hash = "sha256-mWQDk60Iw2Hobg/GMU3oQwaQI36aBgaomF+UXLPCIvE=";
   };
 
-  vendorHash = "sha256-h2tqpjELSRsBDzpAryQ1VnH4FgWLxY+s1ZWkqngXo6o=";
+  vendorHash = "sha256-nVnSKgg6hfFHEixVjhbK8r+UtXlOe181KZWWfkHXWYo=";
 
   subPackages = [
     "cmd/wikidatabots-opencritic"
