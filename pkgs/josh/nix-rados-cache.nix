@@ -7,16 +7,16 @@
 }:
 buildGoModule {
   pname = "nix-rados-cache";
-  version = "0-unstable-2026-12-06";
+  version = "0-unstable-2026-12-17";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "nix-rados-cache";
-    rev = "b658451aa48c4818ead41cdaf32c9965b61e6385";
-    hash = "sha256-3EBope0sm/75KJpC8bNLszo1s6J9zlfRXNJqmlRkFT8=";
+    rev = "30dfb856388dadc12df80952013d5ace0ecf9eda";
+    hash = "sha256-Ac6APzhiaDMsBm2tsEK/DnCvFhw93QEw/Oi62Gx8Nbo=";
   };
 
-  vendorHash = "sha256-TkLtn2oWT7kBMFw/KWqR6ktHsDfPV/w/JHTXjXEcIrU=";
+  vendorHash = "sha256-1sd0dET1hYTF2PM7WiqImeMgfj+eAjhDosOa58bRfhs=";
 
   buildInputs = [
     ceph
