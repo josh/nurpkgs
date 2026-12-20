@@ -13,13 +13,13 @@
 }:
 swiftPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "apple-messages-server";
-  version = "0.2.0";
+  version = "0.2.1";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "apple-messages-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-l4dn43f7TH1v+Jkd7CrCc9MWfLqzelnrgYVePwfRTmQ=";
+    hash = "sha256-WfezFaAJOdKHUb0fK6xUQyXQk7smYIaSLWRevHpeNGM=";
   };
 
   nativeBuildInputs = [
