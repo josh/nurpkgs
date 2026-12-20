@@ -1,50 +1,45 @@
 {
   lib,
-  python3Packages,
+  buildGoModule,
   fetchFromGitHub,
   nix-update-script,
-  runCommand,
+  testers,
 }:
-python3Packages.buildPythonApplication (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "imdb-data";
-  version = "0.3.1";
-
-  pyproject = true;
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "imdb-data";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lO4AuXBxF5Esptxx9px/YA08vKFIg93WYQVkLZFpGqk=";
+    hash = "sha256-kVHTX4iSekHj+Fax3s+keFk4dA9oc5yWVYmqF4W6e50=";
   };
 
-  build-system = with python3Packages; [
-    hatchling
+  vendorHash = null;
+
+  env.CGO_ENABLED = 0;
+  ldflags = [
+    "-s"
+    "-w"
   ];
 
-  dependencies = with python3Packages; [
-    click
-    requests
-  ];
-
-  pythonImportsCheck = [ "imdb_data" ];
+  doCheck = false;
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=stable" ]; };
 
   passthru.tests = {
-    # TODO: Add --version test
-
-    help = runCommand "test-imdb-data-help" { nativeBuildInputs = [ finalAttrs.finalPackage ]; } ''
-      imdb-data --help
-      touch $out
-    '';
+    version = testers.testVersion {
+      package = finalAttrs.finalPackage;
+      command = "imdb-data -version";
+      inherit (finalAttrs) version;
+    };
   };
 
   meta = {
-    description = "IMDB personal lists and ratings data scraper";
+    description = "Export your IMDb watchlist, ratings and lists as CSV";
     homepage = "https://github.com/josh/imdb-data";
     license = lib.licenses.mit;
     mainProgram = "imdb-data";
-    platforms = lib.platforms.all;
   };
 })
