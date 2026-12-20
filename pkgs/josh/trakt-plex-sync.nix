@@ -7,13 +7,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "trakt-plex-sync";
-  version = "0.4.0";
+  version = "0.5.0";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "trakt-plex-sync";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VcbYSmldShW6sbbaHevjeVJ0e0W90e/rFfO2nQXaro4=";
+    hash = "sha256-L/jACoPYRtL3BWSq1CXqH4WsZ3rrNNl/Ht2jdptUERk=";
   };
 
   vendorHash = null;
