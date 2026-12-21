@@ -7,13 +7,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "tmdb-index";
-  version = "2.0.0";
+  version = "2.0.1";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "tmdb-index";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nFdfNfTYHaysV0X+XAuaIlKMW4GdA5CFbKoppcUher8=";
+    hash = "sha256-FuLdbV3yZs+oIZsPxkaobSyPVt9W0PZZkSDo+kvzdM8=";
   };
 
   vendorHash = "sha256-nVnSKgg6hfFHEixVjhbK8r+UtXlOe181KZWWfkHXWYo=";
