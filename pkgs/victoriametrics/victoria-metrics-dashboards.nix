@@ -8,7 +8,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "victoria-metrics-dashboards";
-  version = "1.158.0-cluster";
+  version = "1.159.0-cluster";
 
   outputs = [
     "out"
@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "VictoriaMetrics";
     repo = "VictoriaMetrics";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2HNY57X5FEsYScpuZpVxon7UmDtDJXPjjUskc5mNVIg=";
+    hash = "sha256-thD3UGv8s4AzhZ2XWheCGghb61aBOxHZCk1Pk9vT0rY=";
   };
 
   dontBuild = true;
