@@ -6,16 +6,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "kube-ups-taint";
-  version = "0.1.4";
+  version = "0.1.5";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "kube-ups-taint";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VgY/XetCNO33BFn7hTWJ4F8cd0AmRanr2VOP8IoNz30=";
+    hash = "sha256-Bcn0Hmaf69PiZl+4F6ra/dP4knRlY4NRdqz//6XjUoI=";
   };
 
-  vendorHash = "sha256-XPQDcnMFz+Q1vlCHhWGU6E9GVCDN1UM5UNkGxJTGJ5k=";
+  vendorHash = "sha256-BL6YSswoYDFBbprMVUoRU7unRrqXQzYat/WZ3ZzRB4A=";
 
   env.CGO_ENABLED = 0;
 
