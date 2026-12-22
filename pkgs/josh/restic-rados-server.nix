@@ -8,16 +8,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "restic-rados-server";
-  version = "1.1.2";
+  version = "1.1.3";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "restic-rados-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uz3OG295V8ICCnb9zqzx4h8aFvpHydj+M/j4RAlAd8I=";
+    hash = "sha256-YaRmAuEFIFmcSFlvfR66/7nViER6FR8pgiXIGUybY0s=";
   };
 
-  vendorHash = "sha256-oGOzjKeLOAwlferQMRCkIlLiTofQmiXVqzbXZF4sdkw=";
+  vendorHash = "sha256-lcTnUSsWJdGsKVfQzazLmbrE/v/ZyKMzyFWjxKJ4raw=";
 
   buildInputs = [
     ceph
