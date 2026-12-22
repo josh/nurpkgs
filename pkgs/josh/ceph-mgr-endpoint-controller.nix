@@ -7,16 +7,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "ceph-mgr-endpoint-controller";
-  version = "0.7.8";
+  version = "0.7.9";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "ceph-mgr-endpoint-controller";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-B2Fe/fH/lL5NQvCbGFNuyI6tXRVMmWtDepxGmAGtRUM=";
+    hash = "sha256-MCLzSJhslSTfdtw4fkzAFJEoWLabTseqeR7Jj/Ne6vI=";
   };
 
-  vendorHash = "sha256-mwexdZFcEVEjFG1xhe1k8l0vlKM9+I1vxKWqcCQGpWo=";
+  vendorHash = "sha256-fGa7nX+qya6cwTARI+queTgdsX/dHGE4k4NBb3cC1hE=";
 
   buildInputs = [
     ceph
