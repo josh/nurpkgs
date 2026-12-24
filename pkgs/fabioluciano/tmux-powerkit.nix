@@ -8,13 +8,13 @@
 tmuxPlugins.mkTmuxPlugin rec {
   pluginName = "tmux-powerkit";
   rtpFilePath = "tmux-powerkit.tmux";
-  version = "7.7.3";
+  version = "7.9.0";
 
   src = fetchFromGitHub {
     owner = "fabioluciano";
     repo = "tmux-powerkit";
     tag = "v${version}";
-    hash = "sha256-qxLrjasHqqIkOmAmSxCPxslJjKFjvL1azo0ff+w+D7s=";
+    hash = "sha256-T9w5u6V5V39lBY2LjlqrQspwxWOoOGXscAxjNVgwug0=";
   };
 
   meta = {
