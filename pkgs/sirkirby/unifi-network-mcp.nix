@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   python3Packages,
   fetchFromGitHub,
   nix-update-script,
@@ -17,20 +18,26 @@ let
 
   # Upstream pins aiounifi exactly, so an update that moves the pin fails the
   # runtime dependency check until this follows.
-  aiounifi = python3Packages.aiounifi.overridePythonAttrs {
-    version = "95";
-    src = fetchFromGitHub {
-      owner = "Kane610";
-      repo = "aiounifi";
-      tag = "v95";
-      hash = "sha256-fnD2y/eG+47o3c8MeCw67qq2/+WCcSmQzprrvenTdGY=";
-    };
-    postPatch = ''
-      substituteInPlace pyproject.toml \
-        --replace-fail "setuptools==84.0.0" "setuptools" \
-        --replace-fail "wheel==0.48.0" "wheel"
-    '';
-  };
+  aiounifi = python3Packages.aiounifi.overridePythonAttrs (
+    {
+      version = "95";
+      src = fetchFromGitHub {
+        owner = "Kane610";
+        repo = "aiounifi";
+        tag = "v95";
+        hash = "sha256-fnD2y/eG+47o3c8MeCw67qq2/+WCcSmQzprrvenTdGY=";
+      };
+      postPatch = ''
+        substituteInPlace pyproject.toml \
+          --replace-fail "setuptools==84.0.0" "setuptools" \
+          --replace-fail "wheel==0.48.0" "wheel"
+      '';
+    }
+    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+      # Binds port 8443, which concurrent builds share on macOS
+      disabledTests = [ "test_websocket" ];
+    }
+  );
 
   # The workspace libraries come from the same tree, so their version floors
   # say nothing here. nixpkgs trails the multidict and pydantic floors.
