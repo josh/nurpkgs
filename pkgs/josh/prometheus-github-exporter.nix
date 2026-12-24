@@ -8,16 +8,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "prometheus-github-exporter";
-  version = "1.4.7";
+  version = "1.4.8";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "github_exporter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MQQwiB0UiXqZ08Sp6gfU72J8fFYr492bDoX9IlS2s8g=";
+    hash = "sha256-1kMMV2WLoyt1SNVVJSNJ4I8d7feHO9z4jsQ++MZJK1Y=";
   };
 
-  vendorHash = "sha256-PHFAHBeLraDpGvFzUpRPP5pZVCtNkbJqRPDObscUoQ4=";
+  vendorHash = "sha256-SsziknY4WezI+kGhY+c5Sfx/4J5YC8Wtg4/RIdH8m9Y=";
 
   env.CGO_ENABLED = 0;
   ldflags = [
