@@ -8,16 +8,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "prometheus-tailscale-exporter";
-  version = "1.4.2";
+  version = "1.4.3";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "tailscale_exporter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KxQM1GzNkCrgQA/xcROWiBscFhEjpvwZFyCl1FpU4qA=";
+    hash = "sha256-kFDybNc/liCU8ykevgGzTTY1fdyv4Bf62UIfVe39eaU=";
   };
 
-  vendorHash = "sha256-T2gIf8LjxJVZGZ9LGUuIDcZ2ltbVPWnmVrdDSKsgM2I=";
+  vendorHash = "sha256-4SYW3u7GvyydyTi4Lb4Pi9SCipLsbB2Wsr1LBA2cPn0=";
 
   env.CGO_ENABLED = 0;
   ldflags = [
