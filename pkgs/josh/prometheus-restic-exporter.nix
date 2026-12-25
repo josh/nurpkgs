@@ -12,7 +12,7 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "prometheus-restic-exporter";
-  version = "2.1.1";
+  version = "2.1.2";
 
   outputs = [
     "out"
@@ -23,10 +23,10 @@ buildGoModule (finalAttrs: {
     owner = "josh";
     repo = "restic-exporter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j0Z8q8+yjKfwyXwS1K8/MMbkZdm17Vq8y9dbJTF6/9I=";
+    hash = "sha256-+MqEiMgTQkz5u7+iUF8r2KTtcPfrBuKiwKREoQCsxag=";
   };
 
-  vendorHash = "sha256-GvnrQjGxmjgeAF7nwZlqsQJvPjMw95fEwdhjo/fSFow=";
+  vendorHash = "sha256-m+SOvszJ9ts1ymti11udKLOpTfyVxMOLFwSMPieUPiM=";
 
   env.CGO_ENABLED = 0;
   ldflags = [
