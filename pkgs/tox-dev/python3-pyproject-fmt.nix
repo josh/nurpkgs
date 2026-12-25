@@ -27,14 +27,14 @@ let
 in
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "pyproject-fmt";
-  version = "2.30.6";
+  version = "2.31.6";
 
   pyproject = true;
 
   src = fetchPypi {
     pname = "pyproject_fmt";
     inherit (finalAttrs) version;
-    hash = "sha256-/9j7jCRd6VGoqUTQDOtTb1XwgNcOOOfI+GuxFPY+RXQ=";
+    hash = "sha256-fVl3Mt4eoEsCUmNz8yBxssWzZyUOOPsz3u62nSai2/k=";
   };
 
   postPatch = ''
@@ -46,7 +46,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-BHUudUusEdS4Tg2rCWc2ZsvnwCABRMtJ9+7iN/TipMw=";
+    hash = "sha256-AJZAzhq72z3covxCxF/3In1IIFiUhQg1iNNYJDrZiwY=";
   };
 
   nativeBuildInputs = [
