@@ -7,16 +7,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "nats-static";
-  version = "0.1.3";
+  version = "0.1.4";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "nats-static";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ho5lmbGv1sleQsOLZFETjBCM/xQH2xI5k0Ru6B3jwHo=";
+    hash = "sha256-3scVOMhjYLx4tg9VtbBFSxC0ZHf0cFK5sUD/WaSAni4=";
   };
 
-  vendorHash = "sha256-+4mZL37ZUyVxZZTWSwtjTPI+2D8VnCx/G4Uudx7Xs4c=";
+  vendorHash = "sha256-0EESfs+97XlBa2JjAHkoruXXRDmsYlDkOwuLItAPP/M=";
 
   env.CGO_ENABLED = 0;
   ldflags = [
