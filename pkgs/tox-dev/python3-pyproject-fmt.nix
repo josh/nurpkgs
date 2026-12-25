@@ -63,12 +63,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "pyproject_fmt" ];
 
-  # Upstream's latest release requires rustc >= 1.100; pause updates until nixpkgs has it
-  passthru.updateScript =
-    if lib.versionAtLeast rustc.version "1.100" then
-      nix-update-script { extraArgs = [ "--version=stable" ]; }
-    else
-      null;
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=stable" ]; };
 
   passthru.tests = {
     version = testers.testVersion {
@@ -93,5 +88,6 @@ python3Packages.buildPythonPackage (finalAttrs: {
     license = lib.licenses.mit;
     mainProgram = "pyproject-fmt";
     platforms = lib.platforms.all;
+    broken = lib.versionOlder rustc.version "1.100";
   };
 })
