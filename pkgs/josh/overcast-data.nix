@@ -7,7 +7,7 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "overcast-data";
-  version = "0.2.1";
+  version = "0.2.2";
 
   pyproject = true;
 
@@ -15,7 +15,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "josh";
     repo = "overcast-data";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qpqNAiZskZij9gGisBGezk1PJDn4F/5mDNVFuReU8Wk=";
+    hash = "sha256-OzgU2ZekIpOCD/z/IYL0PCRohlxv77Aq/mSkxhtqqjU=";
   };
 
   build-system = with python3Packages; [
