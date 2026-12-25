@@ -7,16 +7,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "wikidatabots";
-  version = "0-unstable-2026-12-17";
+  version = "0-unstable-2026-12-24";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "wikidatabots";
-    rev = "4dce691140f185a6ccc0d1949a0143fedd4a3e7f";
-    hash = "sha256-mWQDk60Iw2Hobg/GMU3oQwaQI36aBgaomF+UXLPCIvE=";
+    rev = "d7d0e40de01a80a70c5981a87e5024f45a1aa5ce";
+    hash = "sha256-9BxZFGUOWEUzEqZo3KGo4TFK2f9O6AhUb4BDUvddpgk=";
   };
 
-  vendorHash = "sha256-nVnSKgg6hfFHEixVjhbK8r+UtXlOe181KZWWfkHXWYo=";
+  vendorHash = "sha256-QEWx+gElV7YSDVCY+fjkOuocKujyeRVhTh+NXTeyJoc=";
 
   subPackages = [
     "cmd/wikidatabots-opencritic"
