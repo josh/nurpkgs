@@ -7,13 +7,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "jmap2nats";
-  version = "1.0.6";
+  version = "1.0.7";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "jmap2nats";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pxoUxOed6OfpoTx7xx295qy8bTxEZY3ppBt/tG1Vbxs=";
+    hash = "sha256-kt5JpkEXwMwcNq3WKUvLdm6eXYbpIEg6qSP92hOLi60=";
   };
 
   vendorHash = "sha256-PkpTDdzlQgGDx+hnWNftV2xJsVgIPGqKdhoj6Asox/4=";
