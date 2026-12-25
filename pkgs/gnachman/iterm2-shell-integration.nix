@@ -16,13 +16,13 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "iterm2-shell-integration";
-  version = "0-unstable-2026-12-19";
+  version = "0-unstable-2026-12-25";
 
   src = fetchFromGitHub {
     owner = "gnachman";
     repo = "iTerm2-shell-integration";
-    rev = "abe81d79913e0772d51510578183b682143678a5";
-    hash = "sha256-RuB8P9WApN/D1sVJXGY+nnZU3aUDF0LlpS0Z2F8GAMA=";
+    rev = "e7628a974e5bdf63f5af2d9ba97c1efa0b6937b9";
+    hash = "sha256-c8XjnVK+3svRBTLeeL/V/Rg6pj8p7KjKa8SfSYtNDiw=";
   };
 
   nativeBuildInputs = [
