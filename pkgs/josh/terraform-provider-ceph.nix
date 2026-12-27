@@ -7,8 +7,8 @@ let
   pkg = terraform-providers.mkProvider {
     owner = "josh";
     repo = "terraform-provider-ceph";
-    rev = "v0.11.2";
-    hash = "sha256-jeFlVRXJJcZxJmT4c/NUllv6LvRM+KWrqGHkwhkmWjo=";
+    rev = "v0.11.3";
+    hash = "sha256-/fhYPrFXIKbn1zKSv11E/SytbgKYrJcgLSjJocIEDdI=";
     vendorHash = "sha256-a1jKqf752Oaykx2+/R4qriKXULsFSNKvCpUs/fsJtys=";
     provider-source-address = "registry.terraform.io/josh/ceph";
     homepage = "https://github.com/josh/terraform-provider-ceph";
