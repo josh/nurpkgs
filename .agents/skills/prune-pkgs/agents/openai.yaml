@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prune Packages"
+  short_description: "Find likely pruning candidates and flag uncertain cases"
+  default_prompt: "Use $prune-pkgs to suggest nurpkgs packages for removal or deprecation and flag uncertain cases for review."
