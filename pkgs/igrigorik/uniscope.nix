@@ -13,16 +13,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "uniscope";
-  version = "1.0.0";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "igrigorik";
     repo = "uniscope";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zGKGRAYF3/0rG5UrXvn2tY2lM1DWW2TaaAm9yx0QXDk=";
+    hash = "sha256-oGa+luN6Y63TmGVz4Ow3R+noH7bW5Kv9ugmqdxnsxzk=";
   };
 
-  cargoHash = "sha256-jTnVwUe5/S2oMzbRegIwnJmyjHGXSo5RFtcVCo/rtRA=";
+  cargoHash = "sha256-Oa7nt5/bBOFnAzJuAHJP+NG5guG4AUrnSo997QU0qDE=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
