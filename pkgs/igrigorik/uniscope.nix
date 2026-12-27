@@ -4,6 +4,7 @@
   fetchFromGitHub,
 
   aws-lc,
+  cacert,
   pkg-config,
   zstd,
 
@@ -28,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     zstd
   ];
+  nativeCheckInputs = [ cacert ];
 
   # Tests run a mock controller on localhost
   __darwinAllowLocalNetworking = true;
