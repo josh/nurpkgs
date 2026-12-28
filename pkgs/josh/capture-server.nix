@@ -13,13 +13,13 @@
 }:
 swiftPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "capture-server";
-  version = "0.1.0";
+  version = "0.2.0";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "capture-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sGWb4EmTtjKbEUYEcVNxtPFRe0GpXVF1kEBMBLtDRnM=";
+    hash = "sha256-KE05JN+PzK111XPwazty2CrV2Zz/xY+GIq+KaIP0zF0=";
   };
 
   nativeBuildInputs = [
@@ -34,7 +34,7 @@ swiftPackages.stdenv.mkDerivation (finalAttrs: {
 
   swiftpmDeps = swiftPackages.fetchSwiftPMDeps {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-TVkCrv3wyN06hMKWoYaS1Epz1Ao7rfP3LHiLxn8ClUQ=";
+    hash = "sha256-7R8A17z7zkUWqjoUD/vLMmwI9fdi5pcYIrcDn1h8Jc4=";
   };
 
   installPhase = ''
