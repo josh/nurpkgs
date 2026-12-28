@@ -13,13 +13,13 @@
 }:
 swiftPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "capture-server";
-  version = "0.2.0";
+  version = "0.2.1";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "capture-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KE05JN+PzK111XPwazty2CrV2Zz/xY+GIq+KaIP0zF0=";
+    hash = "sha256-BBygXS7KAMrDrB94qmMPjLpS06ulGtSUDGi8HQFVSMU=";
   };
 
   nativeBuildInputs = [
