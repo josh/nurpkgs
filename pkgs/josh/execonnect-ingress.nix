@@ -7,16 +7,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "execonnect-ingress";
-  version = "0.2.0";
+  version = "0.3.0";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "execonnect-ingress";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SzJCfpDvmfBsa+/6bUdrNPAk2sebnHhS/PuercSqWVk=";
+    hash = "sha256-5mZRSgf6tWWAIP6y3CIn0P+TFmuPO6kvkCUn+E4j9y8=";
   };
 
-  vendorHash = "sha256-jQMtUVhpZDeT+43tOFLBKXR3QzMRy0nZC+NASVr3zII=";
+  vendorHash = "sha256-2IvifZztnz1ggCL89U4Cr9pT4U5uT/f/AVj+bJe7yzY=";
 
   env.CGO_ENABLED = 0;
   ldflags = [
