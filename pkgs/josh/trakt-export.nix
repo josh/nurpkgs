@@ -6,14 +6,14 @@
   testers,
 }:
 buildGoModule (finalAttrs: {
-  pname = "trakt-data";
-  version = "0.3.0";
+  pname = "trakt-export";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "josh";
-    repo = "trakt-data";
+    repo = "trakt-export";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hahNfymjd/vyMfR/wfY13NvO8FXVsh9RiWYffk34uPU=";
+    hash = "sha256-C1LXFdpLYcK5bOIp95rGcSXmSrd47eHhXs9/OkL5vac=";
   };
 
   vendorHash = null;
@@ -31,15 +31,15 @@ buildGoModule (finalAttrs: {
   passthru.tests = {
     version = testers.testVersion {
       package = finalAttrs.finalPackage;
-      command = "trakt-data -version";
+      command = "trakt-export -version";
       inherit (finalAttrs) version;
     };
   };
 
   meta = {
     description = "Export Trakt data";
-    homepage = "https://github.com/josh/trakt-data";
+    homepage = "https://github.com/josh/trakt-export";
     license = lib.licenses.mit;
-    mainProgram = "trakt-data";
+    mainProgram = "trakt-export";
   };
 })
