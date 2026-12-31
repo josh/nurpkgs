@@ -1,43 +1,39 @@
 {
   lib,
-  python3Packages,
+  buildGoModule,
   fetchFromGitHub,
   nix-update-script,
   testers,
 }:
-python3Packages.buildPythonApplication (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "trakt-data";
-  version = "0.1.1";
-
-  pyproject = true;
+  version = "0.2.0";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "trakt-data";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vdnXPwnC8/dTnYhJBXF8zSxR85IikVL1FDSzYTbgAOs=";
+    hash = "sha256-2fcYyygGJfNC+obejesYFeMXVNGlXyjpIt06X0blqBc=";
   };
 
-  build-system = with python3Packages; [
-    hatchling
+  vendorHash = null;
+
+  env.CGO_ENABLED = 0;
+  ldflags = [
+    "-s"
+    "-w"
   ];
 
-  dependencies = with python3Packages; [
-    click
-    prometheus-client
-    requests
-  ];
-
-  pythonImportsCheck = [ "trakt_data" ];
+  doCheck = false;
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=stable" ]; };
 
   passthru.tests = {
     version = testers.testVersion {
       package = finalAttrs.finalPackage;
+      command = "trakt-data -version";
       inherit (finalAttrs) version;
     };
-
   };
 
   meta = {
@@ -45,6 +41,5 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/josh/trakt-data";
     license = lib.licenses.mit;
     mainProgram = "trakt-data";
-    platforms = lib.platforms.all;
   };
 })
