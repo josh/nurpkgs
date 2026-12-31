@@ -7,13 +7,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "trakt-data";
-  version = "0.2.0";
+  version = "0.3.0";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "trakt-data";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2fcYyygGJfNC+obejesYFeMXVNGlXyjpIt06X0blqBc=";
+    hash = "sha256-hahNfymjd/vyMfR/wfY13NvO8FXVsh9RiWYffk34uPU=";
   };
 
   vendorHash = null;
