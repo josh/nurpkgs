@@ -7,13 +7,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "ceph-mgr-ts-gateway";
-  version = "0.3.1";
+  version = "0.3.2";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "ceph-mgr-ts-gateway";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ac/yd2H2M3VSOyCtHcqM4cBkKOWnoVnFHYLFiyx+c4M=";
+    hash = "sha256-Gk0JsnncPH+2fyRJpwhxskrxwFipjkc6jUNkdCJQ8pc=";
   };
 
   vendorHash = null;
