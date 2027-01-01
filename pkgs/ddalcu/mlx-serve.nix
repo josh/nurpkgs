@@ -8,12 +8,12 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mlx-serve";
-  version = "26.12.6";
+  version = "27.1.1";
 
   # Building from source needs Xcode's proprietary Metal compiler
   src = fetchurl {
     url = "https://github.com/ddalcu/mlx-serve/releases/download/v${finalAttrs.version}/mlx-serve-bin-macos-arm64.tar.gz";
-    hash = "sha256-D8TN3R/bLshzVoW+OEoV5JkJ3mGG+wXIsXL/3ZNjX98=";
+    hash = "sha256-8VITK3lE/p04fJSPjVHaDfmc35SE2GI75fOh4K0dAuU=";
   };
 
   dontConfigure = true;
