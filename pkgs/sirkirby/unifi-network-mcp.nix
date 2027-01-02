@@ -7,13 +7,13 @@
   runCommand,
 }:
 let
-  version = "0.65.0";
+  version = "0.67.2";
 
   src = fetchFromGitHub {
     owner = "sirkirby";
     repo = "unifi-mcp";
     tag = "network/v${version}";
-    hash = "sha256-vWeBdH6oJj1k6zQAs0wFz94cpKSaTBTzXGQMLpcf4Xw=";
+    hash = "sha256-QIGNaij64OSX0BJxaNjnEiU6s+k9ErAER036BzpT2aY=";
   };
 
   # Upstream pins aiounifi exactly, so an update that moves the pin fails the
